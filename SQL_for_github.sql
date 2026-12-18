@@ -1,3 +1,4 @@
+--Made a table with text, for now to store all values
 CREATE TABLE public.fifa21_raw (
     player_id text,
     player_name text,
@@ -152,7 +153,7 @@ FROM parsed;
 
 
 
--- 1. Create the reporting view used by Power BI
+--Made the reporting view used with Power BI
 CREATE OR REPLACE VIEW public.fifa21_analytics AS
 SELECT
     player_id,
@@ -173,7 +174,7 @@ FROM public.fifa21_clean
 WHERE club IS NOT NULL
   AND TRIM(club) <> '';
 
--- 2. Initial club-level discovery: compare average rating vs. weekly wage bill
+--Initial club-level discovery: comparing average rating vs. weekly wage bill
 SELECT
     TRIM(club) AS club,
     COUNT(*) AS squad_size,
@@ -186,7 +187,7 @@ HAVING COUNT(*) >= 15
 ORDER BY total_weekly_wage_eur DESC, avg_overall_rating ASC;
 
 
--- 1. Global market benchmarks (crosshair thresholds for Power BI scatter plot)
+--Global market benchmarks (crosshair thresholds for Power BI scatter plot)
 WITH club_metrics AS (
     SELECT
         TRIM(club) AS club,
@@ -204,7 +205,7 @@ SELECT
     ROUND(AVG(total_weekly_wage), 2) AS market_avg_total_wage
 FROM club_metrics;
 
--- 2. Club quadrant segmentation (isolating High Wage / Low Rating overspenders)
+--Club quadrant segmentation (isolating High Wage / Low Rating overspenders)
 WITH club_metrics AS (
     SELECT
         TRIM(club) AS club,
@@ -238,7 +239,7 @@ FROM club_metrics cm
 CROSS JOIN benchmarks b
 ORDER BY cm.avg_weekly_wage DESC, cm.avg_rating ASC;
 
--- 3. Player wage-share concentration inside overspending squads
+--Player wage-share concentration inside overspending squads
 SELECT
     club,
     player_name,
