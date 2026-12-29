@@ -83,14 +83,14 @@ CREATE TABLE public.fifa21_raw (
 CREATE TABLE public.fifa21_clean AS
 WITH parsed AS (
     SELECT
-        NULLIF(TRIM(id), '')::bigint AS player_id,
-        NULLIF(TRIM(name), '') AS player_name,
+        NULLIF(TRIM(player_id), '')::bigint AS player_id,
+        NULLIF(TRIM(player_name), '') AS player_name,
         NULLIF(TRIM(long_name), '') AS long_name,
         NULLIF(TRIM(photo_url), '') AS photo_url,
         NULLIF(TRIM(player_url), '') AS player_url,
         NULLIF(TRIM(nationality), '') AS nationality,
         NULLIF(REGEXP_REPLACE(TRIM(age), '[^0-9]', '', 'g'), '')::int AS age,
-        NULLIF(REGEXP_REPLACE(TRIM("↓OVA"), '[^0-9]', '', 'g'), '')::int AS overall_rating,
+        NULLIF(REGEXP_REPLACE(TRIM("player_overall"), '[^0-9]', '', 'g'), '')::int AS overall_rating,
         NULLIF(REGEXP_REPLACE(TRIM(pot), '[^0-9]', '', 'g'), '')::int AS potential_rating,
         NULLIF(TRIM(club), '') AS club,
         NULLIF(TRIM(contract), '') AS contract,
@@ -166,10 +166,10 @@ SELECT
     best_position,
     overall_rating,
     potential_rating,
-    player_value_eur,
+    value_eur as player_value_eur,
     wage_eur,
     release_clause_eur,
-    contract_type
+    contract
 FROM public.fifa21_clean
 WHERE club IS NOT NULL
   AND TRIM(club) <> '';
