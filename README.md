@@ -48,16 +48,7 @@ Instead of analyzing raw CSV data directly in a BI tool, I built a structured re
 
 ---
 
-## 6. Repository Structure
-```text
-├── sql/
-│   ├── 01_create_raw_and_clean.sql       # Raw table schema, type casting & cleaning logic
-│   ├── 02_analytics_view_and_discovery.sql # Power BI reporting view & initial club discovery
-│   ├── 03_staging_and_recovery.sql       # Staging table & 18,979-row club recovery validation
-│   └── 04_payroll_efficiency_analysis.sql # Market benchmarks, quadrant segmentation & window functions
-├── images/
-│   └── payroll_efficiency_dashboard.png  # Power BI quadrant visual export
-└── README.md
+
 
 
 ![Club payroll dashboard](dashboard.png)
