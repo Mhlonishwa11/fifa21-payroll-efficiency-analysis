@@ -1,5 +1,4 @@
 # fifa21-payroll-efficiency-analysis
 
 
-
-dashboard.png
+![Club payroll dashboard](dashboard.png)
