@@ -103,7 +103,7 @@ WITH parsed AS (
         TRIM(release_clause) AS raw_release_clause,
         NULLIF(TRIM(hits), '') AS hits
     FROM public.fifa21_raw
-    WHERE NULLIF(TRIM(id), '') IS NOT NULL
+    WHERE NULLIF(TRIM(player_id), '') IS NOT NULL
 )
 SELECT
     player_id,
